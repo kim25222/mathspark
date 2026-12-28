@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathSpark — Unduh Aplikasi & Kuesioner Evaluasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-canvas: #f8f8f0;
+        --surface: #ffffff;
+        --surface-active: #e6f6fa;
+        --surface-muted: #edf3f6;
+        --navy: #2c437c;
+        --navy-dark: #1e305c;
+        --steel: #4a6fa5;
+        --emerald: #0a7d5b;
+        --emerald-bright: #15b983;
+        --text-primary: #182232;
+        --text-secondary: #475569;
+        --border-strong: #2c437c;
+        --border-soft: #cbd5e1;
+        --warning-bg: #fffbeb;
+        --warning-border: #d97706;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          "Plus Jakarta Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header */
+      .hero {
+        background-color: var(--navy);
+        color: #ffffff;
+        padding: 2.5rem 1.25rem 3rem;
+        border-bottom: 3px solid var(--navy-dark);
+      }
+
+      .hero-inner {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .badge-top {
+        display: inline-block;
+        background-color: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+        letter-spacing: 0.02em;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.85rem, 5vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.5rem;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: 1rem;
+        color: #e2e8f0;
+        max-width: 580px;
+      }
+
+      /* Main Container */
+      main {
+        width: 100%;
+        max-width: 720px;
+        margin: -1.5rem auto 2.5rem;
+        padding: 0 1.25rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      /* Cards */
+      .card {
+        background-color: var(--surface);
+        border: 1.5px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+
+      .card-soft {
+        background-color: var(--surface);
+        border: 1.5px solid var(--border-soft);
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+
+      .card-highlight {
+        background-color: var(--surface-active);
+        border: 1.5px solid var(--navy);
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+
+      .section-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--steel);
+        margin-bottom: 0.35rem;
+      }
+
+      h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .desc {
+        font-size: 0.94rem;
+        color: var(--text-secondary);
+        margin-bottom: 1.25rem;
+      }
+
+      /* Meta Pills */
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .meta-pill {
+        font-size: 0.8rem;
+        font-weight: 600;
+        background-color: var(--surface-muted);
+        color: var(--text-primary);
+        border: 1px solid var(--border-soft);
+        padding: 0.3rem 0.65rem;
+        border-radius: 6px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.95rem 1.25rem;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          transform 0.1s ease;
+        border: 1.5px solid transparent;
+        text-align: center;
+      }
+
+      .btn:active {
+        transform: scale(0.99);
+      }
+
+      .btn-primary {
+        background-color: var(--emerald);
+        color: #ffffff;
+        border-color: #065f46;
+      }
+
+      .btn-primary:hover {
+        background-color: #066549;
+      }
+
+      .btn-secondary {
+        background-color: var(--navy);
+        color: #ffffff;
+        border-color: var(--navy-dark);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--navy-dark);
+      }
+
+      .btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+
+      /* Steps List */
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .step-item {
+        display: flex;
+        gap: 0.85rem;
+        align-items: flex-start;
+      }
+
+      .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background-color: var(--navy);
+        color: #ffffff;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+      }
+
+      .step-title {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.15rem;
+      }
+
+      .step-desc {
+        display: block;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+      }
+
+      .step-desc strong {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      /* Notice box */
+      .notice {
+        margin-top: 1.15rem;
+        background-color: var(--warning-bg);
+        border: 1.5px solid var(--warning-border);
+        border-radius: 8px;
+        padding: 0.85rem 1rem;
+        font-size: 0.85rem;
+        color: #78350f;
+      }
+
+      /* Feature Grid */
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.85rem;
+        margin-top: 0.75rem;
+      }
+
+      .feature-box {
+        background-color: var(--bg-canvas);
+        border: 1.5px solid var(--border-soft);
+        border-radius: 8px;
+        padding: 0.95rem;
+      }
+
+      .feature-box h3 {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 0.25rem;
+      }
+
+      .feature-box p {
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 1.5rem 1.25rem 2rem;
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        border-top: 1px solid var(--border-soft);
+        background-color: var(--surface);
+      }
+
+      footer strong {
+        color: var(--text-primary);
+      }
+
+      @media (max-width: 480px) {
+        .card,
+        .card-soft,
+        .card-highlight {
+          padding: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="badge-top">SMK Kelas XI PPLG &bull; SMKN 2 Bengkalis</div>
+        <h1>MathSpark</h1>
+        <p>Aplikasi mobile pembelajaran matematika mandiri dengan <strong>Chatbot Tutor Sokratik</strong>, modul terstruktur, dan kuis evaluasi offline.</p>
+      </div>
+    </header>
+
+    <main>
+      <!-- BAGIAN 1: UNDUH APK -->
+      <section class="card" aria-labelledby="judul-unduh">
+        <div class="section-label">Unduh Aplikasi</div>
+        <h2 id="judul-unduh">Install MathSpark di Android</h2>
+        <p class="desc">Klik tombol di bawah ini untuk mengunduh file instalasi resmi aplikasi MathSpark versi terbaru langsung ke perangkat Android kamu.</p>
+
+        <div class="meta-row">
+          <span class="meta-pill" id="app-version">Versi 1.0.0</span>
+          <span class="meta-pill">Android (APK)</span>
+          <span class="meta-pill">Offline-Ready</span>
+          <span class="meta-pill">Tanpa Login</span>
+        </div>
+
+        <a id="btn-download" href="#" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Unduh MathSpark (.apk)</span>
+        </a>
+      </section>
+
+      <!-- BAGIAN 2: PANDUAN INSTALASI -->
+      <section class="card-soft" aria-labelledby="judul-panduan">
+        <div class="section-label">Panduan Singkat</div>
+        <h2 id="judul-panduan">Cara Memasang &amp; Mencoba Aplikasi</h2>
+        <ol class="steps">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <span class="step-title">Unduh dan buka file APK</span>
+              <span class="step-desc">Setelah unduhan selesai, ketuk file <code>MathSpark.apk</code> melalui notifikasi atau menu <em>Downloads</em> di HP kamu.</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <span class="step-title">Izinkan instalasi aplikasi</span>
+              <span class="step-desc">Jika muncul peringatan keamanan Android, pilih <strong>Setelan</strong> lalu aktifkan <strong>Izinkan dari sumber ini</strong>, kemudian klik <strong>Instal</strong>.</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <span class="step-title">Coba seluruh alur fitur</span>
+              <span class="step-desc">Masukkan nama panggilan, baca modul materi, kerjakan kuis evaluasi, lihat pencapaian XP/Badges di Profil, dan coba bertanya ke <strong>Chatbot Tutor Sokratik</strong>.</span>
+            </div>
+          </li>
+        </ol>
+        <div class="notice">
+          <strong>Catatan:</strong> Membaca modul dan mengerjakan kuis bisa dilakukan secara <strong>offline</strong>. Koneksi internet hanya dibutuhkan saat menggunakan fitur <strong>Chatbot AI</strong> dan
+          <strong>Feedback Kuis AI</strong>.
+        </div>
+      </section>
+
+      <!-- BAGIAN 3: KUESIONER EVALUASI -->
+      <section class="card-highlight" aria-labelledby="judul-kuesioner">
+        <div class="section-label">Kuesioner Evaluasi</div>
+        <h2 id="judul-kuesioner">Isi Kuesioner Usabilitas (SUS)</h2>
+        <p class="desc">Setelah selesai mencoba aplikasi MathSpark, mohon kesediaannya untuk mengisi kuesioner singkat (10 pernyataan, &plusmn;2 menit). Masukan kamu sangat membantu penyempurnaan aplikasi dan penelitian skripsi ini.</p>
+
+        <a id="btn-survey" href="#" class="btn btn-secondary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Isi Kuesioner Sekarang</span>
+        </a>
+      </section>
+
+      <!-- BAGIAN 4: RINGKASAN MATERI & FITUR -->
+      <section class="card-soft" aria-labelledby="judul-fitur">
+        <div class="section-label">Tentang Aplikasi</div>
+        <h2 id="judul-fitur">Materi &amp; Fitur Utama MathSpark</h2>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h3>6 Modul Kurikulum Merdeka</h3>
+            <p>Mencakup Bab Matriks (Modul 1–3) serta Bab Bunga Majemuk &amp; Anuitas (Modul 4–6) secara berurutan (KKM 78).</p>
+          </div>
+          <div class="feature-box">
+            <h3>Chatbot Tutor Sokratik</h3>
+            <p>Membimbing langkah penyelesaian soal secara bertahap tanpa langsung membocorkan jawaban akhir.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Kuis Offline &amp; Feedback AI</h3>
+            <p>Skor kuis langsung tampil secara lokal dan dilengkapi penjelasan otomatis AI saat terhubung internet.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Gamifikasi Belajar</h3>
+            <p>Kumpulkan XP, naikkan level, dan buka 7 lencana (badges) pencapaian selama belajar mandiri.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>MathSpark</strong> &bull; Penelitian Skripsi oleh <strong>Nur Asyikin</strong></p>
+      <p>Program Studi D-IV Rekayasa Perangkat Lunak &mdash; Politeknik Negeri Bengkalis</p>
+    </footer>
+
+    <!-- =========================================================
+       KONFIGURASI LINK — UBAH 2 LINK DI BAWAH INI SAJA
+       ========================================================= -->
+    <script>
+      const CONFIG = {
+        // 1. Ganti dengan link file .apk dari GitHub Releases kamu
+        apkUrl: "https://github.com/kim25222/mathspark/releases/download/v1.0/MathSpark.apk",
+
+        // 2. Ganti dengan link Google Form / Fillout kuesioner kamu
+        surveyUrl: "https://forms.gle/tK2JqEm9TSfsL9jQ8",
+
+        // 3. Ubah label versi jika nanti merilis pembaruan
+        versionLabel: "Versi 1.0",
+      };
+
+      document.getElementById("btn-download").href = CONFIG.apkUrl;
+      document.getElementById("btn-survey").href = CONFIG.surveyUrl;
+      document.getElementById("app-version").textContent = CONFIG.versionLabel;
+    </script>
+  </body>
+</html>
