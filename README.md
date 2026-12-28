@@ -1,1 +1,1 @@
-# MathSpark
+# MathSpark app
